@@ -6,6 +6,13 @@
   NODE_VERSION = "20"
   PNPM_VERSION = "9"
 
+# Must stay above the SPA catch-all: Netlify uses the first matching rule.
+[[redirects]]
+  from = "/stats"
+  to = "https://idunn.goatcounter.com"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

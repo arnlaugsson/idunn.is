@@ -9,11 +9,11 @@ export function Footer() {
           >
             Iðunn Garðarsdóttir
           </p>
-          <p className="text-xs tracking-[0.3em] uppercase text-stone-500">
+          <p className="text-xs tracking-[0.3em] uppercase text-stone-400">
             prófarkalestur &mdash; textagerð
           </p>
           <div className="w-8 h-px bg-stone-700 mx-auto my-6" />
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-stone-400">
             &copy; {new Date().getFullYear()}
           </p>
         </div>

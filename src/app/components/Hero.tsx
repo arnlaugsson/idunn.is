@@ -1,77 +1,44 @@
-import { motion } from "motion/react";
+import { motion } from 'motion/react';
 
 export function Hero() {
-  const scrollToContact = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-  ) => {
-    e.preventDefault();
-    const element = document.getElementById("contact");
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition =
-        element.getBoundingClientRect().top;
-      const offsetPosition =
-        elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-stone-50">
-      <div className="relative z-10 container mx-auto px-6">
+    <section id="top" className="bg-stone-50 pt-40 pb-28 md:pt-52 md:pb-40">
+      <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <motion.p
-            className="text-sm tracking-[0.3em] uppercase text-stone-500 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <p className="text-sm tracking-[0.3em] uppercase text-stone-600 mb-8">
             prófarkalestur &mdash; textagerð
-          </motion.p>
+          </p>
 
-          <motion.h1
+          <h1
             className="text-5xl md:text-6xl lg:text-7xl mb-8 text-stone-900 tracking-tight"
-            style={{ fontFamily: "var(--font-heading)" }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             Iðunn Garðarsdóttir
-          </motion.h1>
+          </h1>
 
           <motion.div
+            aria-hidden="true"
             className="w-16 h-px bg-amber-700 mx-auto mb-8"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           />
 
-          <motion.p
+          <p
             className="text-lg md:text-xl text-stone-600 leading-relaxed max-w-2xl mx-auto mb-12"
-            style={{ fontFamily: "var(--font-body)" }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+            style={{ fontFamily: 'var(--font-body)' }}
           >
             Prófarkalestur, textagerð og verkefnastjórn.
             Íslenskufræðingur og lögfræðingur með reynslu af
             fjölbreyttum verkefnum.
-          </motion.p>
+          </p>
 
-          <motion.a
+          <a
             href="#contact"
-            onClick={scrollToContact}
-            className="inline-block border border-stone-900 text-stone-900 px-8 py-3 text-sm tracking-wide uppercase hover:bg-stone-900 hover:text-stone-50 transition-colors duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-700 focus:ring-offset-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
+            className="inline-block border border-stone-900 text-stone-900 px-8 py-3 text-sm tracking-wide uppercase hover:bg-stone-900 hover:text-stone-50 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2"
           >
             Hafðu samband
-          </motion.a>
+          </a>
         </div>
       </div>
     </section>

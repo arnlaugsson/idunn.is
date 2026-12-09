@@ -1,10 +1,12 @@
 import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 import { motion } from 'motion/react';
+import { trackEvent } from '../analytics';
 
 const CONTACT_LINKS = [
   {
     icon: Mail,
     label: 'Netfang',
+    event: 'contact-email',
     value: 'idunng@gmail.com',
     href: 'mailto:idunng@gmail.com',
     external: false,
@@ -12,6 +14,7 @@ const CONTACT_LINKS = [
   {
     icon: Phone,
     label: 'Sími',
+    event: 'contact-phone',
     value: '663 3617',
     href: 'tel:+3546633617',
     external: false,
@@ -19,6 +22,7 @@ const CONTACT_LINKS = [
   {
     icon: Linkedin,
     label: 'LinkedIn',
+    event: 'contact-linkedin',
     value: 'Skoða prófíl',
     href: 'https://www.linkedin.com/in/idunng/',
     external: true,
@@ -57,6 +61,7 @@ export function Contact() {
               <li key={item.label}>
                 <a
                   href={item.href}
+                  onClick={() => trackEvent(item.event, item.label)}
                   {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group block h-full text-center p-8 border border-stone-200 hover:border-stone-400 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2"
                 >
